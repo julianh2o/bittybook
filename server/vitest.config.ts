@@ -7,7 +7,9 @@ export default defineConfig({
 		environment: 'node',
 		include: ['server/**/*.test.ts'],
 		root: path.join(__dirname, '..'),
+		globalSetup: [path.join(__dirname, 'test', 'global-setup.ts')],
 		setupFiles: [path.join(__dirname, 'test-setup.ts')],
+		testTimeout: 30_000,
 		pool: 'forks',
 		poolOptions: {
 			forks: {

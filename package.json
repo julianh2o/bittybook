@@ -1,25 +1,29 @@
 {
-	"name": "TEMPLATE_REPLACEME",
+	"name": "bittybook",
 	"version": "1.0.19",
-	"description": "TEMPLATE_REPLACEME",
+	"description": "Drill-down ebook summaries",
 	"author": {
 		"name": "Julian Hartline",
-		"url": "https://TEMPLATE_REPLACEME.bawdyshop.space"
+		"url": "https://bittybook.julianverse.net"
 	},
 	"repository": {
 		"type": "git",
-		"url": "https://github.com/julianh2o/TEMPLATE_REPLACEME"
+		"url": "https://github.com/julianh2o/bittybook"
 	},
 	"dependencies": {
 		"@libsql/client": "^0.15.15",
 		"@prisma/adapter-libsql": "^7.2.0",
 		"@prisma/client": "^7.2.0",
 		"app-root-path": "^3.1.0",
+		"compression": "^1.8.2",
 		"cors": "^2.8.5",
 		"dotenv": "^17.2.3",
 		"express": "^5.2.1",
+		"fflate": "^0.8.4",
 		"jsonwebtoken": "^9.0.3",
+		"multer": "^2.5.0",
 		"node-cron": "^4.2.1",
+		"node-html-parser": "^9.0.23",
 		"twilio": "^5.11.1",
 		"uuid": "^13.0.0",
 		"yaml": "^2.8.2"
@@ -78,11 +82,13 @@
 		"@testing-library/react": "^16.3.1",
 		"@testing-library/user-event": "^14.6.1",
 		"@types/app-root-path": "^3.1.0",
+		"@types/compression": "^1.8.1",
 		"@types/cors": "^2.8.19",
 		"@types/d3": "^7.4.3",
 		"@types/express": "^5.0.6",
 		"@types/jsonwebtoken": "^9.0.10",
 		"@types/material-ui": "^0.21.18",
+		"@types/multer": "^2.3.0",
 		"@types/node": "^25.0.3",
 		"@types/node-cron": "^3.0.11",
 		"@types/react": "^19.2.7",

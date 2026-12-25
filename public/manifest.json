@@ -1,6 +1,6 @@
 {
-	"short_name": "TEMPLATE_REPLACEME",
-	"name": "TEMPLATE_REPLACEME - description ",
+	"short_name": "BittyBook",
+	"name": "BittyBook: drill-down ebook summaries",
 	"icons": [
 		{
 			"src": "favicon.ico",
@@ -10,6 +10,6 @@
 	],
 	"start_url": ".",
 	"display": "standalone",
-	"theme_color": "#000000",
-	"background_color": "#ffffff"
+	"theme_color": "#121218",
+	"background_color": "#121218"
 }

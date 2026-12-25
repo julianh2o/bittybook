@@ -86,5 +86,13 @@ export default [
       'import/ignore': ['@mui/material'],
     },
   },
+  {
+    // TypeScript already checks that identifiers exist (DOM/Node globals included); no-undef only
+    // produces false positives on type-only and newer globals there.
+    files: ['**/*.{ts,tsx}'],
+    rules: {
+      'no-undef': 'off',
+    },
+  },
   prettierConfig,
 ];
