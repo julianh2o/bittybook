@@ -1,56 +1,50 @@
 import { createTheme, responsiveFontSizes, Theme } from '@mui/material/styles';
 
+/** Serif stack for the book's own text (raw passages, original pane). */
+export const READING_FONT =
+	'"Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif';
+
 export const getAppTheme = (mode: 'light' | 'dark'): Theme => {
 	let theme = createTheme({
 		palette: {
 			mode,
 			primary: {
-				main: mode === 'dark' ? '#667eea' : '#5568d3',
-				light: '#8b9bfa',
-				dark: '#4c5ed1',
+				main: mode === 'dark' ? '#9aa6ff' : '#4f5bd5',
+				light: '#b8c0ff',
+				dark: '#3d48b8',
 			},
 			secondary: {
-				main: mode === 'dark' ? '#764ba2' : '#6a3d94',
-				light: '#9d6bc8',
-				dark: '#5a3680',
+				main: mode === 'dark' ? '#d7a86e' : '#9a6a2f',
 			},
 			background: {
-				default: mode === 'dark' ? '#0f0f1e' : '#f5f5f5',
-				paper: mode === 'dark' ? '#1a1a2e' : '#ffffff',
+				default: mode === 'dark' ? '#121218' : '#f6f4ef',
+				paper: mode === 'dark' ? '#1b1b24' : '#ffffff',
 			},
+			text:
+				mode === 'dark'
+					? { primary: 'rgba(240, 238, 232, 0.94)', secondary: 'rgba(240, 238, 232, 0.62)' }
+					: { primary: 'rgba(28, 26, 22, 0.92)', secondary: 'rgba(28, 26, 22, 0.6)' },
 			error: {
-				main: '#f44336',
+				main: '#ef6b5b',
 			},
 			warning: {
-				main: '#ffa726',
+				main: '#f0a54a',
 			},
 			success: {
-				main: '#66bb6a',
+				main: '#6cbf7a',
 			},
 			info: {
-				main: '#29b6f6',
+				main: '#5fb4e6',
 			},
 		},
 		typography: {
 			fontFamily: '"Inter", "Roboto", "Helvetica", "Arial", sans-serif',
-			h1: {
-				fontWeight: 700,
-			},
-			h2: {
-				fontWeight: 700,
-			},
-			h3: {
-				fontWeight: 700,
-			},
-			h4: {
-				fontWeight: 600,
-			},
-			h5: {
-				fontWeight: 600,
-			},
-			h6: {
-				fontWeight: 600,
-			},
+			h1: { fontWeight: 700 },
+			h2: { fontWeight: 700 },
+			h3: { fontWeight: 700 },
+			h4: { fontWeight: 650 },
+			h5: { fontWeight: 600 },
+			h6: { fontWeight: 600 },
 		},
 		shape: {
 			borderRadius: 12,
@@ -63,12 +57,6 @@ export const getAppTheme = (mode: 'light' | 'dark'): Theme => {
 						fontWeight: 600,
 						borderRadius: 8,
 					},
-					contained: {
-						boxShadow: '0 4px 12px rgba(102, 126, 234, 0.3)',
-						'&:hover': {
-							boxShadow: '0 6px 16px rgba(102, 126, 234, 0.4)',
-						},
-					},
 				},
 			},
 			MuiPaper: {
@@ -76,15 +64,11 @@ export const getAppTheme = (mode: 'light' | 'dark'): Theme => {
 					root: {
 						backgroundImage: 'none',
 					},
-					elevation1: {
-						boxShadow: mode === 'dark' ? '0 2px 8px rgba(0, 0, 0, 0.4)' : '0 2px 8px rgba(0, 0, 0, 0.1)',
-					},
-					elevation2: {
-						boxShadow: mode === 'dark' ? '0 4px 12px rgba(0, 0, 0, 0.4)' : '0 4px 12px rgba(0, 0, 0, 0.1)',
-					},
-					elevation3: {
-						boxShadow: mode === 'dark' ? '0 6px 16px rgba(0, 0, 0, 0.4)' : '0 6px 16px rgba(0, 0, 0, 0.1)',
-					},
+				},
+			},
+			MuiChip: {
+				styleOverrides: {
+					root: { fontWeight: 600 },
 				},
 			},
 			MuiCard: {

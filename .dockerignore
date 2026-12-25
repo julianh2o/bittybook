@@ -37,7 +37,7 @@ coverage
 .env.production
 
 # Data files (should be mounted as volumes)
-data/*.json
+data
 
 # Docker files
 Dockerfile

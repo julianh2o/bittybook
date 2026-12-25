@@ -1,14 +1,10 @@
 const API_PORT = 2999;
 
 export const getApiBaseUrl = (): string => {
-	// In production, use the same origin as the frontend (no port, same protocol)
-	// In development (localhost), use the API port
-	const isLocalhost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
-
-	if (isLocalhost) {
-		return `http://${window.location.hostname}:${API_PORT}`;
+	// The CRA dev server (port 2998) talks to the API on its own port; everything else (production,
+	// a local `yarn start`, the Docker image on any port) is same-origin.
+	if (window.location.port === '2998') {
+		return `${window.location.protocol}//${window.location.hostname}:${API_PORT}`;
 	}
-
-	// In production, use the same origin (includes protocol and domain)
 	return window.location.origin;
 };

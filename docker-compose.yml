@@ -1,26 +1,25 @@
 services:
-  TEMPLATE_REPLACEME:
+  bittybook:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: TEMPLATE_REPLACEME-dev
+    container_name: bittybook-dev
     ports:
       - '2999:2999'
     environment:
       - PORT=2999
-      - TWILIO_ACCOUNT_SID=${TWILIO_ACCOUNT_SID}
-      - TWILIO_AUTH_TOKEN=${TWILIO_AUTH_TOKEN}
-      - TWILIO_PHONE_NUMBER=${TWILIO_PHONE_NUMBER}
-      - JWT_SECRET=${JWT_SECRET}
-      - APP_BASE_URL=http://localhost:2999
       - NODE_ENV=production
       - DATABASE_URL=file:./data/db.db
+      # Strata (OpenAI-compatible). Leave BASE_URL/MODEL empty to run with summaries and chat off.
+      - BITTYBOOK_BASE_URL=${BITTYBOOK_BASE_URL:-}
+      - BITTYBOOK_MODEL=${BITTYBOOK_MODEL:-}
+      - BITTYBOOK_API_KEY=${BITTYBOOK_API_KEY:-}
     volumes:
-      # Persist data files
+      # SQLite DB, search index, uploaded EPUBs, covers
       - ./data:/app/data
     restart: unless-stopped
     healthcheck:
-      test: ['CMD', 'wget', '--quiet', '--tries=1', '--spider', 'http://localhost:2999/api/health']
+      test: ['CMD', 'node', '-e', "fetch('http://localhost:2999/api/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
       interval: 30s
       timeout: 10s
       retries: 3

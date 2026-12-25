@@ -1,4 +1,4 @@
-// This is your Prisma schema file
+// BittyBook: EPUBs become one drillable summary tree per book.
 
 generator client {
   provider = "prisma-client-js"
@@ -6,4 +6,82 @@ generator client {
 
 datasource db {
   provider = "sqlite"
+}
+
+model Book {
+  id          Int      @id @default(autoincrement())
+  title       String
+  author      String?
+  description String? // publisher description from the OPF, plain text
+  blurb       String? // one-paragraph LLM blurb, written with the root summary
+  coverPath   String? // relative to the data dir
+  epubPath    String // relative to the data dir
+  // ingesting | ready | failed (ingest failed). Summary progress is derived from the nodes.
+  status      String   @default("ingesting")
+  error       String?
+  wordCount   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  nodes    Node[]
+  jobs     Job[]
+  messages ChatMessage[]
+}
+
+model Node {
+  id        Int     @id @default(autoincrement())
+  bookId    Int
+  book      Book    @relation(fields: [bookId], references: [id], onDelete: Cascade)
+  parentId  Int?
+  parent    Node?   @relation("NodeTree", fields: [parentId], references: [id], onDelete: Cascade)
+  children  Node[]  @relation("NodeTree")
+  ord       Int // position among siblings
+  depth     Int // root = 0
+  seq       Int // post-order index: summarize order (children before parents)
+  kind      String // book | part | chapter | section | group | passage
+  title     String
+  headline  String?
+  bullets   String? // JSON: [{ "text": string, "child": nodeId | null }]
+  rawHtml   String? // passages only: sanitized HTML
+  text      String? // passages only: plain text (prompts + keyword search)
+  wordCount Int     @default(0)
+  // pending | done | failed
+  status    String  @default("pending")
+  error     String?
+
+  job Job?
+
+  @@index([bookId, parentId, ord])
+  @@index([bookId, seq])
+}
+
+model Job {
+  id         Int      @id @default(autoincrement())
+  bookId     Int
+  book       Book     @relation(fields: [bookId], references: [id], onDelete: Cascade)
+  nodeId     Int      @unique
+  node       Node     @relation(fields: [nodeId], references: [id], onDelete: Cascade)
+  // queued | running | done | failed
+  status     String   @default("queued")
+  attempts   Int      @default(0)
+  runAfter   Float    @default(0) // epoch ms; backoff after a failed attempt
+  lastError  String?
+  durationMs Int?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([status, bookId])
+}
+
+model ChatMessage {
+  id          Int      @id @default(autoincrement())
+  bookId      Int
+  book        Book     @relation(fields: [bookId], references: [id], onDelete: Cascade)
+  role        String // user | assistant
+  content     String
+  citations   String? // JSON: node ids the answer cites
+  scopeNodeId Int? // set when asked in "this section" mode
+  createdAt   DateTime @default(now())
+
+  @@index([bookId, createdAt])
 }
