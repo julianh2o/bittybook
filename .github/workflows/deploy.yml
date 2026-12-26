@@ -1,0 +1,16 @@
+name: Deploy
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  deploy:
+    uses: julianh2o/fairgrounds-infra/.github/workflows/docker-deploy.yml@main
+    with:
+      image: julianh2o/bittybook
+      host: 10.10.0.11
+      stack_path: /opt/bittybook
+    secrets: inherit
