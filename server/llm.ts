@@ -95,7 +95,7 @@ export function invalidateHealth(): void {
 	healthCache = null;
 }
 
-/** Probe Strata's GET /health (no auth). Cached briefly; never starts or stops Strata. */
+/** Probe Strata's GET /health (no auth), else an OpenAI-compatible /models list. Cached briefly; never starts or stops the server. */
 export async function health(force = false): Promise<HealthInfo> {
 	if (!config.llm.enabled) return { state: 'off', model: null, checkedAt: Date.now() };
 	const now = Date.now();
@@ -108,6 +108,7 @@ export async function health(force = false): Promise<HealthInfo> {
 		const res = await fetch(healthUrl(), { signal: AbortSignal.timeout(4000) });
 		const body = (await res.json().catch(() => ({}))) as { loaded?: boolean; model?: string; status?: string };
 		if (res.ok && body.loaded === true) info = { state: 'ready', model: body.model || null, checkedAt: now };
+		else if (res.status === 404) info = await modelsHealth(now);
 		else
 			info = {
 				state: res.ok ? 'loading' : 'offline',
@@ -120,6 +121,23 @@ export async function health(force = false): Promise<HealthInfo> {
 	}
 	healthCache = info;
 	return info;
+}
+
+/**
+ * No Strata-style /health (404): an OpenAI-compatible server such as Ollama. Ready when GET <base>/models lists the
+ * configured model (Ollama lists pulled models and loads one on the first request, so a cold first call is slower).
+ */
+async function modelsHealth(now: number): Promise<HealthInfo> {
+	const res = await fetch(`${config.llm.baseUrl}/models`, { headers: headers(), signal: AbortSignal.timeout(4000) });
+	const body = (await res.json().catch(() => ({}))) as { data?: { id?: string }[] };
+	const ids = (body.data || []).map((m) => m.id).filter((id): id is string => typeof id === 'string');
+	if (res.ok && ids.includes(config.llm.model)) return { state: 'ready', model: config.llm.model, checkedAt: now };
+	return {
+		state: 'offline',
+		model: null,
+		checkedAt: now,
+		detail: res.ok ? `${config.llm.model} isn't on the server` : `HTTP ${res.status} from /models`,
+	};
 }
 
 function headers(): Record<string, string> {
